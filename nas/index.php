@@ -9,22 +9,32 @@ require_login();
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="csrf-token" content="<?= h($_SESSION['csrf']) ?>">
 <title>NAS Control</title>
-<link rel="stylesheet" href="assets/control.css">
-<script defer src="assets/theme.js"></script><script defer src="assets/control.js"></script>
+<link rel="stylesheet" href="assets/control.css?v=<?= filemtime(__DIR__ . '/assets/control.css') ?>">
+<script defer src="assets/theme.js"></script><script defer src="assets/control.js?v=<?= filemtime(__DIR__ . '/assets/control.js') ?>"></script>
 </head>
 <body>
 <header class="top"><div class="top-inner">
   <a class="brand" href="#system"><span class="mark" aria-hidden="true">▤</span> NAS Control</a>
   <div class="actions"><span id="live" class="live"><i></i>Connecting</span>
-    <a id="remote-link" class="button" target="_blank" rel="noopener noreferrer" hidden>HTTPS ↗</a>
+    <a id="remote-link" class="button" target="_blank" rel="noopener noreferrer" hidden>Public HTTPS ↗</a>
+    <a id="tail-link" class="button" target="_blank" rel="noopener noreferrer" hidden>Tailnet ↗</a>
     <button class="button" data-theme-toggle aria-label="Switch appearance"><span class="sun">☼</span><span class="moon">☾</span></button>
     <form method="post" action="logout.php"><input type="hidden" name="csrf" value="<?= h($_SESSION['csrf']) ?>"><button class="button" aria-label="Sign out" title="Sign out">↪</button></form>
   </div>
-</div></header>
+</div>
+<nav class="jump top-inner" aria-label="Dashboard sections"><a href="#system" aria-current="location">System</a><a href="#storage">Storage</a><a href="#network">Network</a><a href="#services">Services</a></nav>
+</header>
 <main class="container">
   <div class="heading" id="system"><div><h1>NAS overview</h1><p id="subtitle">Connecting to your server…</p></div><span class="refresh">Refreshes automatically</span></div>
-  <nav class="jump" aria-label="Dashboard sections"><a href="#system">System</a><a href="#storage">Storage</a><a href="#network">Network</a><a href="#services">Services</a></nav>
-  <div id="dashboard" class="dashboard" aria-live="polite"><section class="panel">Loading dashboard…</section></div>
+  <div id="dashboard" class="dashboard">
+    <div id="metrics-slot"><section class="panel">Loading dashboard…</section></div>
+    <div class="grid two">
+      <section id="activity-slot" class="panel"></section>
+      <section class="panel" id="storage"></section>
+    </div>
+    <section class="panel" id="network"></section>
+    <section class="panel" id="services"></section>
+  </div>
   <footer>NAS Control · Private workspace</footer>
 </main>
 <dialog id="test-dialog"><form method="dialog" class="close"><button class="button" aria-label="Close">×</button></form>
