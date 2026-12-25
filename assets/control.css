@@ -45,8 +45,8 @@ h1{font-size:clamp(1.9rem,3.2vw,2.5rem);font-weight:710}
 #services{min-height:calc(100vh - 112px);min-height:calc(100svh - 112px)}
 html{scroll-behavior:smooth}
 .dashboard,.grid,.rows{display:grid;gap:14px;min-width:0}
-.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
-.two{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+.metrics{grid-template-columns:repeat(4,minmax(0,1fr));align-items:start}
+.two{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}
 .panel,.metric,.service{background:var(--surface);border:1px solid var(--line);border-radius:11px;min-width:0}
 .panel{padding:18px 20px;scroll-margin-top:12px}
 .panel-head{display:flex;align-items:start;justify-content:space-between;gap:10px;margin-bottom:12px}
@@ -63,6 +63,7 @@ details[open] > summary .chev{transform:rotate(180deg)}
 .disclosure-content.is-animating{overflow:hidden}
 .metric-value{font-size:clamp(1.5rem,2.7vw,2.15rem);font-weight:710;letter-spacing:-.05em;line-height:1.2;margin:8px 0 2px;overflow-wrap:anywhere}
 .meter{height:5px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:11px}
+.meter-placeholder{height:5px;margin-top:11px}
 .meter span{height:100%;display:block;background:var(--accent);border-radius:99px}
 .detail-list{margin:9px 0 0}
 .detail-list div,.row{border-top:1px solid var(--line);padding:8px 0;font-size:.82rem}

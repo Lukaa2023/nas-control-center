@@ -23,7 +23,7 @@
   const meter = v => '<div class="meter"><span style="width:'+Math.max(0,Math.min(100,num(v)||0))+'%"></span></div>';
   function metric(key,title,value,sub,usage,body) {
     return '<details class="metric" data-key="metric-'+key+'"><summary><div class="metric-head">'+esc(title)+'<span class="chev">⌄</span></div>'+
-      '<div class="metric-value">'+esc(value)+'</div><div class="sub">'+esc(sub)+'</div>'+(usage===null?'':meter(usage))+'</summary>'+disclosure(body)+'</details>';
+      '<div class="metric-value">'+esc(value)+'</div><div class="sub">'+esc(sub)+'</div>'+(usage===null?'<div class="meter-placeholder" aria-hidden="true"></div>':meter(usage))+'</summary>'+disclosure(body)+'</details>';
   }
   let data=null,history=[],probe=null,loading=false,renderPending=false;
   const animations=new Map();
