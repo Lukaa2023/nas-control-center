@@ -1,0 +1,10 @@
+[Unit]
+Description=NAS Control service discovery
+After=network-online.target docker.service tailscaled.service
+
+[Service]
+Type=oneshot
+User=root
+ExecStart=/usr/bin/python3 /usr/local/lib/nas-control/discovery.py
+NoNewPrivileges=true
+PrivateTmp=true

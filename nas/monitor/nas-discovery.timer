@@ -1,0 +1,11 @@
+[Unit]
+Description=Refresh NAS Control service inventory
+
+[Timer]
+OnBootSec=20s
+OnUnitActiveSec=30s
+AccuracySec=3s
+Unit=nas-discovery.service
+
+[Install]
+WantedBy=timers.target

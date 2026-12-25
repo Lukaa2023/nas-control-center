@@ -1,0 +1,5 @@
+.htpasswd
+data/*.json
+data/*.tmp
+__pycache__/
+*.pyc

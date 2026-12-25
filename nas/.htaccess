@@ -1,0 +1,12 @@
+Options -Indexes
+DirectoryIndex index.php
+AuthType None
+Require all granted
+RewriteEngine On
+RewriteRule ^index[.]html$ /nas/#system [R=302,L,NE]
+RewriteRule ^network[.]html$ /nas/#network [R=302,L,NE]
+RewriteRule ^services[.]html$ /nas/#services [R=302,L,NE]
+RewriteRule ^ports[.]html$ /nas/#listeners [R=302,L,NE]
+<FilesMatch "(^[.]|[.](json|bak|backup|sql|log|sh|before-[a-z-]+)$)">
+    Require all denied
+</FilesMatch>
