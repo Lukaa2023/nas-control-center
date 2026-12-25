@@ -205,6 +205,7 @@
     if(previous){animations.delete(el);previous.animation.cancel()}
     if(reducedMotion.matches){
       el.open=opening;
+      body.classList.remove('is-animating');
       if(!animations.size&&renderPending)render();
       return;
     }
