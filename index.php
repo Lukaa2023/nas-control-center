@@ -9,6 +9,7 @@ require_login();
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="csrf-token" content="<?= h($_SESSION['csrf']) ?>">
 <title>NAS Control</title>
+<link rel="icon" type="image/x-icon" href="assets/server.ico">
 <link rel="stylesheet" href="assets/control.css?v=<?= filemtime(__DIR__ . '/assets/control.css') ?>">
 <script defer src="assets/theme.js"></script><script defer src="assets/control.js?v=<?= filemtime(__DIR__ . '/assets/control.js') ?>"></script>
 </head>

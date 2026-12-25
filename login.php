@@ -14,6 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sign in · NAS Control</title>
+<link rel="icon" type="image/x-icon" href="assets/server.ico">
 <link rel="stylesheet" href="assets/app.css"><script defer src="assets/theme.js"></script>
 </head>
 <body class="login-body">
